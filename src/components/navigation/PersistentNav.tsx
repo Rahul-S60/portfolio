@@ -42,7 +42,7 @@ export function PersistentNav() {
 
   return (
     <>
-      <nav className="hidden lg:flex fixed top-8 left-1/2 -translate-x-1/2 z-50 bg-background-elevated/80 backdrop-blur-md border border-border rounded-full px-6 py-3 items-center gap-6 shadow-2xl">
+      <nav className="hidden lg:flex fixed top-8 left-1/2 -translate-x-1/2 z-50 bg-background-elevated/40 backdrop-blur-md border border-border/30 rounded-full px-6 py-3 items-center gap-6 opacity-30 hover:opacity-100 transition-opacity duration-700">
         {NAV_LINKS.map((link) => (
           <Link 
             key={link.label} 

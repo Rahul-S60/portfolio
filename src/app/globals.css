@@ -32,37 +32,35 @@
     --background-elevated: #050505;
     --surface: #0a0a0a;
     --surface-elevated: #111111;
-    
-    --foreground: #f4f4f5; /* Off-white for premium readability */
+
+    --foreground: #f4f4f5;
     --foreground-muted: #a1a1aa;
     --foreground-subtle: #52525b;
-    
+
     --border: #27272a;
     --border-subtle: #18181b;
-    
+
     --accent: #ffffff;
     --accent-muted: #555555;
-    
+
     --success: #10b981;
     --warning: #f59e0b;
     --error: #ef4444;
 
     --glow-intensity: 0.15;
-    
-    /* Spacing */
+
     --spacing-micro: 0.25rem;
     --spacing-component: 1rem;
     --spacing-section: 4rem;
     --spacing-cinematic: 8rem;
-    
-    /* Transitions */
+
     --transition-fast: 150ms;
     --transition-normal: 300ms;
     --transition-slow: 700ms;
   }
-  
+
   html.dark {
-    /* Variables are identical as this is a dark-first system */
+    /* Dark-first system — variables are identical */
   }
 
   body {
@@ -143,13 +141,13 @@
     line-height: 1.5;
     letter-spacing: 0.02em;
   }
-  
+
   .glow-subtle {
     box-shadow: 0 0 20px rgba(255, 255, 255, var(--glow-intensity));
   }
 }
 
-/* Reduced motion fallback pattern */
+/* Reduced motion fallback */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
