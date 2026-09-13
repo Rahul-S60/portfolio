@@ -11,10 +11,10 @@ The project is divided into strict phases. **DO NOT proceed to the next phase wi
 - [x] **PHASE 2: Design System**
   - Implement global CSS, typography, color variables, reusable UI components, persistent navigation.
 
-- [ ] **PHASE 3: Opening / Void**
+- [x] **PHASE 3: Opening / Void**
   - Scene 01. Blinking cursor, initial text reveals.
 
-- [ ] **PHASE 4: Consciousness / Neural Network**
+- [x] **PHASE 4: Consciousness / Neural Network**
   - Scene 02 & 03. Particle network, name reveal.
 
 - [ ] **PHASE 5: Mind Universe**

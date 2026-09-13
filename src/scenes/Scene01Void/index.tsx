@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 const SEQUENCE: Array<{ text: string; delay: number; style?: string }> = [
   { text: '_',                             delay: 800,  style: 'cursor' },
@@ -10,18 +11,6 @@ const SEQUENCE: Array<{ text: string; delay: number; style?: string }> = [
   { text: 'EVERY IDEA BEGINS AS A THOUGHT.', delay: 5200, style: 'bold' },
   { text: 'WELCOME TO MINE.',              delay: 7200, style: 'bold' },
 ];
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
-  return reduced;
-}
 
 export function Scene01Void() {
   const [visibleCount, setVisibleCount] = useState(0);
@@ -57,7 +46,7 @@ export function Scene01Void() {
   return (
     <section
       aria-label="Scene 01: The Void"
-      className="fixed inset-0 flex items-center justify-center bg-background overflow-hidden"
+      className="relative h-full w-full flex items-center justify-center bg-background overflow-hidden"
     >
       <div className="flex flex-col items-center gap-6 px-8">
         <AnimatePresence>
