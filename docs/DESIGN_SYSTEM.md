@@ -2,35 +2,45 @@
 
 ## Aesthetic Vision
 The portfolio feels like "A premium interactive film created by an engineer."
-- **Influences**: Apple, Linear, Vercel, award-winning interactive websites, neural/AI interfaces.
-- **Vibe**: Intelligent, cinematic, elegant, futuristic, sophisticated, technically impressive.
-- **Anti-goals**: Generic cyberpunk, excessive neon, gaming aesthetics.
+- **Vibe**: Intelligent, cinematic, elegant, futuristic, sophisticated, technical, calm, premium.
+- **Anti-goals**: Generic cyberpunk, excessive neon, gaming aesthetics, rainbow gradients, cheap glassmorphism.
 
-## Color Palette (Conceptual)
-- **Primary Background**: Deep, pure blacks and very dark grays to provide negative space.
-- **Accents**: Subtle glows, metallic sheens, controlled lighting instead of harsh neon.
-- **Text**: High contrast white/off-white for readability, muted grays for secondary text.
+## Color System (Dark-First)
+Tokens are defined in `globals.css` using CSS variables mapped via Tailwind v4 `@theme`:
+- **`--background`**: `#000000` (Pure black for maximum depth)
+- **`--background-elevated`**: `#050505`
+- **`--surface`**: `#0a0a0a`
+- **`--surface-elevated`**: `#111111`
+- **`--foreground`**: `#f4f4f5` (Off-white for premium readability)
+- **`--foreground-muted`**: `#a1a1aa`
+- **`--foreground-subtle`**: `#52525b`
+- **`--border`**: `#27272a`
+- **`--border-subtle`**: `#18181b`
+- **`--accent`**: `#ffffff` (Restrained, controlled illumination)
+- **`--accent-muted`**: `#555555`
 
-## Typography
-- **Primary Typeface**: Clean, modern sans-serif (e.g., Inter, Roboto, or Geist).
-- **Secondary Typeface (Technical)**: Monospace for code, coordinates, and technical elements (e.g., JetBrains Mono, Fira Code).
-- **Hierarchy**: Strong contrast between cinematic large text and readable functional text.
+## Typography System
+Using Next.js font optimization:
+- **Display**: `Outfit` (Cinematic headings)
+- **Body**: `Inter` (Functional/readable content)
+- **Mono**: `JetBrains Mono` (Technical UI/labels)
+
+Utility classes (responsive using `clamp()`):
+- `.text-display-xl`, `.text-display-lg`
+- `.text-h1`, `.text-h2`, `.text-h3`
+- `.text-body-lg`, `.text-body`, `.text-body-sm`
+- `.text-label`, `.text-technical`, `.text-technical-sm`
+
+## Spacing & Layout
+Tokens for structural rhythm:
+- `--spacing-micro`, `--spacing-component`, `--spacing-section`, `--spacing-cinematic`.
+- Primitives: `Container`, `Section`.
 
 ## Interaction Language
-- **Level 1 (Ambient)**: Subtle background movement, depth, particles, smooth scrolling.
-- **Level 2 (Hover)**: Magnetic buttons, spotlight effects, object reaction, typography movement.
-- **Level 3 (Scroll)**: Camera movement, scene transitions, object construction, parallax, text reveals.
-- **Level 4 (Click)**: Project/memory expansion, AI assistant activation, terminal interactions.
-- **Level 5 (Hidden)**: Easter eggs for curious visitors.
-
-## Persistent Navigation
-- **Desktop**: Small, floating, non-intrusive navigation.
-- **Mobile**: Compact, accessible menu.
-- **Destinations**: MIND, MEMORY, KNOWLEDGE, PROJECTS, AI, GITHUB, FUTURE, CONTACT.
-- **Rule**: Resume, GitHub, LinkedIn, and Contact MUST always be reasonably easy to reach without forcing recruiters through the entire cinematic experience.
+- **Buttons**: Strict variants (`primary`, `secondary`, `subtle`, `technical`). Use `transform` scaling (`active:scale-[0.98]`) and opacity.
+- **Depth**: Constructed via subtle borders, background-elevated overlays, and `backdrop-blur`.
+- **Glow**: Strictly controlled. Use `.glow-subtle` only for focal objects or active states.
 
 ## Accessibility (A11y)
-- Target: 95+ Accessibility score.
-- **Reduced Motion**: If `prefers-reduced-motion` is detected, replace complex cinematic motion with simple fades and direct transitions.
-- **Navigation**: Full keyboard support and visible focus states.
-- **Semantics**: Proper HTML5 semantic elements and ARIA labels.
+- **Reduced Motion**: Graceful fallback using a global media query (`prefers-reduced-motion: reduce`) which zeroes out animation/transition durations.
+- **Navigation**: Visible focus states, Escape-key support on mobile, high contrast typography.

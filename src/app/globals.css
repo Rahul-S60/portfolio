@@ -2,52 +2,150 @@
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-accent-primary: var(--accent-primary);
-  --color-accent-secondary: var(--accent-secondary);
+  --color-background-elevated: var(--background-elevated);
   --color-surface: var(--surface);
-  
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent: var(--accent);
+  --color-accent-muted: var(--accent-muted);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
   --font-display: var(--font-display);
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono);
-  
+
+  --spacing-micro: var(--spacing-micro);
+  --spacing-component: var(--spacing-component);
   --spacing-section: var(--spacing-section);
+  --spacing-cinematic: var(--spacing-cinematic);
 }
 
 @layer base {
   :root {
     --background: #000000;
-    --foreground: #ffffff;
-    --muted: #888888;
-    --border: #333333;
-    --accent-primary: #ffffff;
-    --accent-secondary: #555555;
-    --surface: #111111;
-    --glow-intensity: 0.5;
+    --background-elevated: #050505;
+    --surface: #0a0a0a;
+    --surface-elevated: #111111;
     
+    --foreground: #f4f4f5; /* Off-white for premium readability */
+    --foreground-muted: #a1a1aa;
+    --foreground-subtle: #52525b;
+    
+    --border: #27272a;
+    --border-subtle: #18181b;
+    
+    --accent: #ffffff;
+    --accent-muted: #555555;
+    
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+
+    --glow-intensity: 0.15;
+    
+    /* Spacing */
+    --spacing-micro: 0.25rem;
+    --spacing-component: 1rem;
     --spacing-section: 4rem;
+    --spacing-cinematic: 8rem;
     
+    /* Transitions */
     --transition-fast: 150ms;
     --transition-normal: 300ms;
     --transition-slow: 700ms;
   }
   
   html.dark {
-    --background: #000000;
-    --foreground: #ffffff;
-    --muted: #888888;
-    --border: #333333;
-    --accent-primary: #ffffff;
-    --accent-secondary: #555555;
-    --surface: #111111;
+    /* Variables are identical as this is a dark-first system */
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
     overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .text-display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 8rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+  .text-display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    font-weight: 300;
+  }
+  .text-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 400;
+  }
+  .text-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+    line-height: 1.3;
+    font-weight: 400;
+  }
+  .text-h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+  .text-body-lg {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .text-body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .text-body-sm {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .text-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .text-technical {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+  .text-technical-sm {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+  
+  .glow-subtle {
+    box-shadow: 0 0 20px rgba(255, 255, 255, var(--glow-intensity));
   }
 }
 

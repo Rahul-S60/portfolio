@@ -5,10 +5,10 @@ The project is divided into strict phases. **DO NOT proceed to the next phase wi
 - [x] **PHASE 0: Creative Blueprint** (Current)
   - Analyze brief, determine architecture, identify risks, create documentation.
 
-- [ ] **PHASE 1: Foundation**
+- [x] **PHASE 1: Foundation**
   - Next.js setup, Tailwind config, TypeScript, Lenis smooth scrolling, basic layout structure.
 
-- [ ] **PHASE 2: Design System**
+- [x] **PHASE 2: Design System**
   - Implement global CSS, typography, color variables, reusable UI components, persistent navigation.
 
 - [ ] **PHASE 3: Opening / Void**
