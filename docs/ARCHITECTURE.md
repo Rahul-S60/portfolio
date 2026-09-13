@@ -5,7 +5,7 @@
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS + Custom CSS modules where necessary
 - **Animation**: GSAP, Framer Motion, Lenis
-- **3D/Graphics**: Three.js (React Three Fiber), HTML5 Canvas, SVG
+- **3D/Graphics**: Three.js / React Three Fiber (Deferred until explicitly required), HTML5 Canvas, SVG
 
 ## Directory Structure
 ```
@@ -31,6 +31,7 @@ src/
 ```
 
 ## Implementation Strategy
+- **Lightweight First**: Do not default to Three.js. Evaluate CSS vs Canvas vs SVG vs WebGL for each visual, always preferring the lightest technology capable of the desired effect.
 - **Content Separation**: No hardcoded personal data in components. All data flows from `src/data/content/`.
 - **Modularity**: Each scene in `src/scenes/` operates as a standalone component that can be lazy-loaded. The main `page.tsx` stitches them together using GSAP ScrollTrigger to transition between them seamlessly.
 - **Free Resources**: Only open-source fonts, libraries, and custom procedurally generated shaders/geometries will be used. No paid assets.

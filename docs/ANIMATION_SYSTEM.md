@@ -1,9 +1,9 @@
 # Animation & Performance System
 
 ## Core Technologies
-- **GSAP (GreenSock)**: Primary engine for scroll-driven animations and complex timeline sequencing.
-- **Framer Motion**: For component entry/exit, layout transitions, and micro-interactions.
-- **Lenis**: For smooth scrolling.
+- **GSAP (GreenSock)**: Cinematic scroll sequences and complex timeline sequencing.
+- **Framer Motion**: UI transitions, component entry/exit, and micro-interactions. DO NOT use GSAP and Framer Motion randomly for the same animation.
+- **Lenis**: Smooth scrolling foundation. Must not break native browser behavior, keyboard navigation, or cause unnecessary re-renders. Will integrate with GSAP ScrollTrigger later.
 - **Three.js / React Three Fiber**: Reserved strictly for scenes requiring true 3D (e.g., AI Core sphere, The Core cube).
 - **Canvas / SVG / CSS**: Preferred over WebGL for 2D particles, simple geometry, and UI animations.
 

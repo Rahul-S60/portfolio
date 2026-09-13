@@ -1,18 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #000000;
-  --foreground: #ffffff;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-surface: var(--surface);
+  
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+  
+  --spacing-section: var(--spacing-section);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  overflow-x: hidden;
+@layer base {
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+    --muted: #888888;
+    --border: #333333;
+    --accent-primary: #ffffff;
+    --accent-secondary: #555555;
+    --surface: #111111;
+    --glow-intensity: 0.5;
+    
+    --spacing-section: 4rem;
+    
+    --transition-fast: 150ms;
+    --transition-normal: 300ms;
+    --transition-slow: 700ms;
+  }
+  
+  html.dark {
+    --background: #000000;
+    --foreground: #ffffff;
+    --muted: #888888;
+    --border: #333333;
+    --accent-primary: #ffffff;
+    --accent-secondary: #555555;
+    --surface: #111111;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+}
+
+/* Reduced motion fallback pattern */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
