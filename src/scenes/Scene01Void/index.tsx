@@ -1,82 +1,70 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-const SEQUENCE: Array<{ text: string; delay: number; style?: string }> = [
-  { text: '_',                             delay: 800,  style: 'cursor' },
-  { text: 'THINKING...',                   delay: 1800, style: 'subtle' },
-  { text: 'GENERATING CONSCIOUSNESS...',   delay: 3200, style: 'subtle' },
-  { text: 'EVERY IDEA BEGINS AS A THOUGHT.', delay: 5200, style: 'bold' },
-  { text: 'WELCOME TO MINE.',              delay: 7200, style: 'bold' },
-];
-
 export function Scene01Void() {
-  const [visibleCount, setVisibleCount] = useState(0);
+  const [stage, setStage] = useState(0);
   const reducedMotion = useReducedMotion();
-  const timeouts = useRef<ReturnType<typeof setTimeout>[]>([]);
 
+  // Time-driven progression
   useEffect(() => {
-    // In reduced-motion mode, show all text immediately without animation
     if (reducedMotion) {
-      setVisibleCount(SEQUENCE.length);
-      return;
+      // Fast-track the sequence for reduced motion, but don't skip entirely so they can read it
+      const tr1 = setTimeout(() => setStage(1), 500);
+      const tr2 = setTimeout(() => setStage(2), 1500);
+      const tr3 = setTimeout(() => setStage(3), 3000);
+      return () => { clearTimeout(tr1); clearTimeout(tr2); clearTimeout(tr3); };
     }
 
-    timeouts.current.forEach(clearTimeout);
-    timeouts.current = [];
+    const t1 = setTimeout(() => setStage(1), 2000); // -> THINKING
+    const t2 = setTimeout(() => setStage(2), 4000); // -> GENERATING CONSCIOUSNESS
+    const t3 = setTimeout(() => setStage(3), 9000); // -> Fade out (brain completes)
 
-    SEQUENCE.forEach((item, i) => {
-      const t = setTimeout(() => {
-        setVisibleCount(i + 1);
-      }, item.delay);
-      timeouts.current.push(t);
-    });
-
-    return () => timeouts.current.forEach(clearTimeout);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
   }, [reducedMotion]);
 
-  const fadeIn = {
-    initial: { opacity: 0 },
-    animate: { opacity: 1 },
-    transition: { duration: 0.9, ease: 'easeOut' },
-  };
-
+  // 0: _
+  // 1: THINKING...
+  // 2: GENERATING CONSCIOUSNESS...
+  // 3: Hidden
+  
   return (
     <section
       aria-label="Scene 01: The Void"
-      className="relative h-full w-full flex items-center justify-center bg-background overflow-hidden"
+      className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none"
     >
       <div className="flex flex-col items-center gap-6 px-8">
-        <AnimatePresence>
-          {SEQUENCE.slice(0, visibleCount).map((item, i) => {
-            const isCursor = item.style === 'cursor';
-            const isBold = item.style === 'bold';
-
-            return (
-              <motion.p
-                key={item.text}
-                initial={reducedMotion ? { opacity: 1 } : fadeIn.initial}
-                animate={{ opacity: 1 }}
-                transition={reducedMotion ? { duration: 0 } : {
-                  duration: isBold ? 1.2 : 0.7,
-                  ease: 'easeOut',
-                }}
-                className={[
-                  'text-center font-mono select-none',
-                  isCursor
-                    ? 'text-3xl text-foreground animate-pulse'
-                    : isBold
-                    ? 'text-h2 text-foreground'
-                    : 'text-technical text-foreground-muted',
-                ].join(' ')}
-                aria-live={i === 0 ? 'polite' : 'off'}
-              >
-                {item.text}
-              </motion.p>
-            );
-          })}
+        <AnimatePresence mode="wait">
+          {stage < 3 && (
+            <motion.div
+              key={stage}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, transition: { duration: 1.5, ease: 'easeOut' } }}
+              transition={{ duration: 1.2, ease: 'easeOut' }}
+              className="text-center font-mono select-none"
+            >
+              {stage === 0 && (
+                <p className="text-3xl text-foreground animate-pulse">_</p>
+              )}
+              {stage === 1 && (
+                <p className="text-technical text-foreground-muted tracking-widest">
+                  THINKING<span className="animate-pulse">...</span>
+                </p>
+              )}
+              {stage === 2 && (
+                <p className="text-technical text-foreground tracking-[0.2em] opacity-80 shadow-sm">
+                  GENERATING CONSCIOUSNESS...
+                </p>
+              )}
+            </motion.div>
+          )}
         </AnimatePresence>
       </div>
     </section>
